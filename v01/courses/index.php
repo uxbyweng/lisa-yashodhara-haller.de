@@ -69,11 +69,13 @@ $panels = [
                         <span class="v01-clist__title"><?= $e($c['title']) ?></span>
                         <span class="v01-clist__meta"><?= $e($c['meta']) ?></span>
                         <?php if ($c['desc'] !== '') : ?><span class="v01-clist__desc"><?= $e($c['desc']) ?></span><?php endif; ?>
+                        <?php if ($c['lsf'] !== []) : ?>
                         <span class="v01-clist__links">
                             <?php foreach ($c['lsf'] as [$id, $label]) : ?>
                             <a href="<?= $e($lsfUrl($id)) ?>" target="_blank" rel="noopener noreferrer"><?= $label !== '' ? $e($label) . ' im LSF' : 'Im LSF ansehen' ?><span class="v01-sr"> (öffnet in neuem Tab): <?= $e($c['title']) ?></span></a>
                             <?php endforeach; ?>
                         </span>
+                        <?php endif; ?>
                     </span>
                 </li>
                 <?php endforeach; ?>

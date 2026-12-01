@@ -65,9 +65,6 @@ $logoSrc = '/images/v01/logo-lisa-haller.svg';
                         <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11v5"></path><path d="M8 8v.01"></path><path d="M12 16v-5"></path><path d="M16 16v-3a2 2 0 1 0 -4 0"></path><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"></path></svg>
                     </a>
                 </div>
-                <a class="v01-menu__org" href="https://www.hs-nb.de/" target="_blank" rel="noopener noreferrer" aria-label="Hochschule Neubrandenburg (öffnet in neuem Tab)">
-                    <img src="/images/v01/logo-hs-neubrandenburg.svg" width="130" height="34" alt="Hochschule Neubrandenburg – University of Applied Sciences">
-                </a>
             </div>
         </div>
     </div>

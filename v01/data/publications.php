@@ -42,15 +42,8 @@ return array (
     'source' => 'In: Gallinger, Felix; Böcker, Julia; Bolz, Manuel; Halatcheva-Trapp, Maya; Haller, Lisa Yashodhara (Hrsg.): Familie, Sorge und Recht. Theoretische und empirische Verhältnisbestimmungen. Bielefeld: transcript',
     'href' => 'https://doi.org/10.14361/9783839473696',
   ),
-  4 => 
-  array (
-    'y' => 2026,
-    'type' => 'beitrag',
-    'authors' => 'Haller, Lisa Yashodhara',
-    'title' => 'Paradoxien staatlicher Gleichstellung – Die neue Familienpolitik und ihre nicht intendierten Handlungsfolgen in den Paardynamiken junger Eltern',
-    'source' => 'In: Kahlert, Heike (Hrsg.): Die Organisation von Familie, Generativität und Geschlecht zwischen Re-Naturalisierung und Vergesellschaftung – Zeitdiagnostische Perspektiven. Wiesbaden: Springer VS (im Erscheinen)',
-    'href' => '',
-  ),
+  // 4: Kahlert-Beitrag „Paradoxien staatlicher Gleichstellung …“ (Springer VS, im Erscheinen) am 01.12.2026
+  // auf Wunsch von Lisa entfernt, noch nicht erschienen. Wieder aufnehmen, sobald erschienen (Daten in der Git-Historie).
   5 => 
   array (
     'y' => 2024,

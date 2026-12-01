@@ -53,8 +53,8 @@ return array (
   array (
     'code' => 'GDG',
     'slug' => 'gdg',
-    'from' => 2021,
-    'years' => '2021',
+    'from' => 2019,
+    'years' => '2019–2020',
     'title' => 'GDG – Dritter Gleichstellungsbericht der Bundesregierung',
     'sub' => 'Geschäftsstelle Dritter Gleichstellungsbericht: „Digitalisierung geschlechtergerecht gestalten“',
     'img' => '/images/v01/projects/gdg.webp',

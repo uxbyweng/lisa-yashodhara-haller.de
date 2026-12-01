@@ -131,9 +131,6 @@ $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-
                     <svg class="v01-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"></path><path d="M3 7l9 6l9 -6"></path></svg>
                     <a class="v01-link v01-link--big mailaddress" href="#" data-name="haller" data-domain="hs-nb" data-tld="de"><noscript>haller [at] hs-nb [dot] de</noscript></a>
                 </span>
-                <a href="https://www.hs-nb.de/" target="_blank" rel="noopener noreferrer" aria-label="Hochschule Neubrandenburg (öffnet in neuem Tab)">
-                    <img class="v01-bio__logo" src="/images/v01/logo-hs-neubrandenburg.svg" width="153" height="40" alt="Hochschule Neubrandenburg – University of Applied Sciences" loading="lazy">
-                </a>
             </div>
             <div class="v01-contactside__block v01-contactside__block--ruled">
                 <h2 class="v01-contactside__title">Wissenschaftliche Profile</h2>

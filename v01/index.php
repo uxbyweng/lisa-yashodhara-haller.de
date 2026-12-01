@@ -57,7 +57,7 @@ $buecher = [
 // Lehre im WiSe 2026/27 (Titel ohne Gruppenangabe, wie auf /courses/)
 $lehre = [
     ['Vorlesung', 'Grundlagen der Sozialpolitik'],
-    ['Übung', 'Soziale Arbeit als Sprachrohr sozialer Bewegungen'],
+    ['Übung', 'Soziale Arbeit als Sprachrohr Sozialer Bewegungen'],
     ['Übung', 'Kapitalismus, Sozialpolitik und die Mandate Sozialer Arbeit'],
     ['Seminar', 'Forschungswerkstatt: Sozialarbeiter als Akteure der Familienpolitik'],
     ['Seminar', 'Projektwerkstatt: Gewerkschaftliche Organisierung in der Sozialen Arbeit'],
@@ -74,9 +74,6 @@ $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-
                 <a class="v01-btn v01-btn--primary" href="<?= v01_url('publikationen') ?>">Publikationen <?= v01_arrow() ?></a>
                 <a class="v01-btn v01-btn--ghost" href="<?= v01_url('kontakt') ?>">Vortrag oder Workshop anfragen</a>
             </div>
-            <a class="v01-hero__org" href="https://www.hs-nb.de/" target="_blank" rel="noopener noreferrer" aria-label="Hochschule Neubrandenburg (öffnet in neuem Tab)">
-                <img src="/images/v01/logo-hs-neubrandenburg.svg" width="200" height="52" alt="Hochschule Neubrandenburg – University of Applied Sciences">
-            </a>
         </div>
         <figure class="v01-hero__figure">
             <picture>

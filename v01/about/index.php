@@ -75,9 +75,6 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
                     </dd>
                 </div>
             </dl>
-            <a href="https://www.hs-nb.de/" target="_blank" rel="noopener noreferrer" aria-label="Hochschule Neubrandenburg (öffnet in neuem Tab)">
-                <img class="v01-bio__logo" src="/images/v01/logo-hs-neubrandenburg.svg" width="153" height="40" alt="Hochschule Neubrandenburg – University of Applied Sciences" loading="lazy">
-            </a>
         </aside>
         <article class="v01-prose">
             <blockquote class="v01-prose__quote">„Eigentlich können wir leben, wie wir wollen! Und dennoch unterliegen unsere Entscheidungen einer sozialstaatlichen Steuerung.“</blockquote>
