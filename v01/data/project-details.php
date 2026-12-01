@@ -209,7 +209,7 @@ return array (
   array (
     'meta_title' => 'Projekt GDG | Prof. Dr. Lisa Yashodhara Haller',
     'meta_desc' => 'Infos zum Projekt Geschäftsstelle Dritter Gleichstellungsbericht der Bundesregierung. (GDG)',
-    'intro' => 'Im Dritter Gleichstellungsbericht der Bundesregierung analysieren Expert:innen Auswirkungen, Chancen und Risiken des digitalen Wandels auf Frauen und Männer und geben Handlungsempfehlungen für eine inklusive, gerechte Digitalisierung. Der Bericht ist 2021 erschienen.',
+    'intro' => 'Im Dritten Gleichstellungsbericht der Bundesregierung analysieren Expert:innen Auswirkungen, Chancen und Risiken des digitalen Wandels auf Frauen und Männer und geben Handlungsempfehlungen für eine inklusive, gerechte Digitalisierung. Der Bericht ist 2021 erschienen.',
     'facts' => 
     array (
       0 => 
