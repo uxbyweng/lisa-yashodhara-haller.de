@@ -4,6 +4,8 @@
  * Desktop: Hauptnavigation in der Kopfzeile. Mobil (bis 860 px): Menü als Vollbild-Overlay laut Entwurf
  * (docs/design/20261127-design-entwurf-mobile-menu); ohne JavaScript steht die Liste unter der Kopfzeile.
  * 'tone' = Farbbalken vor dem Eintrag im mobilen Menü.
+ * Suchfeld zwischen „Medien“ und „Kontakt“: normales GET-Formular auf /v01/search/ (ohne JavaScript nutzbar);
+ * Desktop bis 1180 px nur Lupe (leere Suche öffnet die Suchseite), mobil volle Breite im Menü. $navSearch belegt das Feld vor.
  */
 $navItems = [
     'profil'        => ['Profil',         'petrol'],
@@ -47,6 +49,16 @@ $logoSrc = '/images/v01/logo-lisa-haller.svg';
                         </a>
                     </li>
                     <?php endforeach; ?>
+                    <li class="v01-nav__item v01-nav__item--search">
+                        <form class="v01-navsearch" role="search" aria-label="Website durchsuchen" action="<?= v01_url('suche') ?>" method="get">
+                            <label class="v01-sr" for="v01-navsearch-q">Website durchsuchen</label>
+                            <input class="v01-navsearch__input" id="v01-navsearch-q" type="search" name="q" value="<?= $e($navSearch ?? '') ?>" placeholder="Suchen" maxlength="100" autocomplete="off" enterkeyhint="search">
+                            <button class="v01-navsearch__btn" type="submit">
+                                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg>
+                                <span class="v01-sr">Suche starten</span>
+                            </button>
+                        </form>
+                    </li>
                     <li class="v01-nav__item v01-nav__item--cta"><a class="v01-btn v01-btn--ghost v01-nav__cta" href="<?= v01_url('kontakt') ?>"<?= $navActive === 'kontakt' ? ' aria-current="page"' : '' ?>>Kontakt</a></li>
                 </ul>
             </nav>

@@ -12,7 +12,7 @@
     var mobile = window.matchMedia("(max-width: 860px)");
 
     function focusables() {
-        return [].slice.call(menu.querySelectorAll("a[href], button")).filter(function (el) {
+        return [].slice.call(menu.querySelectorAll("a[href], button, input")).filter(function (el) {
             return el.offsetParent !== null || el === document.activeElement;
         });
     }

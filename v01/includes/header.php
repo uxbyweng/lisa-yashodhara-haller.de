@@ -30,6 +30,7 @@ if (!function_exists('v01_url')) {
             'kontakt'      => '/v01/contact/',
             'impressum'    => '/v01/imprint/',
             'datenschutz'  => '/v01/privacy/',
+            'suche'        => '/v01/search/',
         ];
         return $map[$key] ?? '/v01/';
     }
