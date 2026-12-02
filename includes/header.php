@@ -84,11 +84,11 @@ if (!function_exists('asset')) {
 <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
 <link rel="stylesheet" href="<?= asset('/css/navbar.css') ?>">
 <link rel="stylesheet" href="<?= asset('/css/framework.css') ?>">
-<link rel="stylesheet" href="/fonts/bootstrap-icons/font-css.css">
+<?php /* Font Awesome nur auf Seiten, die $loadFontAwesome = true; setzen (/courses/, /talks-and-workshops/) */ ?>
+<?php if (!empty($loadFontAwesome)) : ?>
 <link rel="stylesheet" href="/fonts/font-awesome/css/all.min.css">
+<?php endif; ?>
 <link rel="stylesheet" href="/vendor/fancybox/dist/jquery.fancybox.min.css">
-<link rel="stylesheet" href="/vendor/slick/slick.css">
-<link rel="stylesheet" href="/vendor/nice-select/nice-select.css">
 <link rel="stylesheet" href="<?= asset('/css/style.css') ?>" media="all">
 <link rel="stylesheet" href="<?= asset('/css/responsive.css') ?>" media="all">
 </head>

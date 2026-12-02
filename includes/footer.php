@@ -99,7 +99,7 @@
     </div>
 </div>
 <button class="scroll-top" aria-label="Zurück nach oben">
-    <i class="bi bi-arrow-up-short"></i>
+    <i class="bi"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5"/></svg></i>
 </button>
 </div>
 <!-- JAVASCRIPT -->
@@ -119,8 +119,6 @@ $(function () {
 </script>
 <!-- Bootstrap JS -->
 <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-<!-- Slick Slider -->
-<script src="/vendor/slick/slick.min.js"></script>
 <!-- Fancybox -->
 <script src="/vendor/fancybox/dist/jquery.fancybox.min.js"></script>
 <!-- isotop -->

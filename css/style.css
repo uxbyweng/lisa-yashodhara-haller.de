@@ -428,6 +428,8 @@ input[type='checkbox'] {
   display: none;
   transition: all 0.3s ease-in-out;
 }
+/* Icons als Inline-SVG (ersetzt die Bootstrap-Icons-Schrift), gleiche Grundlinie wie vorher */
+.bi > svg {vertical-align: -.125em;}
 .scroll-top:after {
   position: absolute;
   z-index: -1;
