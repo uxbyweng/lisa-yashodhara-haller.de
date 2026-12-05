@@ -54,7 +54,7 @@ $playIcon = '<svg aria-hidden="true" focusable="false" width="28" height="28" vi
 ?>
 <section class="v01-pagehead v01-pagehead--simple">
     <div class="v01-container v01-pagehead__inner">
-        <?= v01_breadcrumb([['Forschung', v01_url('forschung')], [$project['title']]]) ?>
+        <?= v01_breadcrumb([['Projekte', v01_url('forschung')],[$project['title']]]) ?>
         <div class="v01-pagehead__grid v01-pagehead__grid--center v01-pagehead__grid--project">
             <div class="v01-pagehead__text">
                 <p class="v01-eyebrow v01-eyebrow--row"><span>Projekt</span><span class="v01-eyebrow__year"><?= $e($project['years']) ?></span></p>

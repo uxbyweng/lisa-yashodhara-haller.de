@@ -18,7 +18,7 @@ $weitere = array_values(array_filter($projects, static fn($p) => in_array($p['sl
 ?>
 <section class="v01-pagehead v01-pagehead--simple">
     <div class="v01-container v01-pagehead__inner">
-        <?= v01_breadcrumb([['Forschung', v01_url('forschung')], ['KKK – Körper, Kinder, Kassensturz']]) ?>
+        <?= v01_breadcrumb([['Projekte', v01_url('forschung')],['KKK – Körper, Kinder, Kassensturz']]) ?>
         <div class="v01-pagehead__grid v01-pagehead__grid--center v01-pagehead__grid--project">
             <div class="v01-pagehead__text">
                 <p class="v01-eyebrow v01-eyebrow--row"><span>Projekt</span><span class="v01-eyebrow__year">2023</span></p>

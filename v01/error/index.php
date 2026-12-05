@@ -15,8 +15,8 @@ require dirname(__DIR__) . '/includes/header.php';
             <p class="v01-lead">Können Sie nicht finden, was Sie brauchen? Nehmen Sie sich einen Moment Zeit und starten Sie erneut von der Startseite aus.</p>
             <a class="v01-btn v01-btn--primary" href="<?= v01_url('home') ?>">Zur Startseite <?= v01_arrow() ?></a>
             <ul class="v01-error__links" aria-label="Oder direkt zu">
-                <li><a class="v01-link" href="<?= v01_url('profil') ?>">Profil</a></li>
-                <li><a class="v01-link" href="<?= v01_url('forschung') ?>">Forschung</a></li>
+                <li><a class="v01-link" href="<?= v01_url('profil') ?>">About</a></li>
+                <li><a class="v01-link" href="<?= v01_url('forschung') ?>">Projekte</a></li>
                 <li><a class="v01-link" href="<?= v01_url('publikationen') ?>">Publikationen</a></li>
                 <li><a class="v01-link" href="<?= v01_url('lehre') ?>">Lehre</a></li>
                 <li><a class="v01-link" href="<?= v01_url('kontakt') ?>">Kontakt</a></li>

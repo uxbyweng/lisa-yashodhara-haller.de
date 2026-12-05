@@ -46,7 +46,7 @@ foreach ($pubs as $p) { $byYear[$p['y']][] = $p; }
 ?>
 <section class="v01-pagehead v01-pagehead--simple">
     <div class="v01-container v01-pagehead__inner v01-pagehead__inner--simple">
-        <?= v01_breadcrumb([['Forschung', v01_url('forschung')], ['Publikationen']]) ?>
+        <?= v01_breadcrumb([['Publikationen']]) ?>
         <p class="v01-eyebrow">Forschung</p>
         <h1 class="v01-h1 v01-h1--page">Publikationen</h1>
         <p class="v01-lead v01-lead--wide">Bücher, Beiträge in Fachzeitschriften und Sammelbänden, Policy Paper und Transfertexte, Rezensionen und Tagungsberichte seit 2009.</p>

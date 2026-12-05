@@ -54,13 +54,13 @@ $buecher = [
     ['2012', 'Wechselverhältnisse im Wohlfahrtsstaat', 'Dynamiken gesellschaftlicher Justierungsprozesse', 'Westfälisches Dampfboot', 'https://www.dampfboot-verlag.de/shop/artikel/wechselverhaeltnisse-im-wohlfahrtsstaat'],
 ];
 
-// Lehre im WiSe 2026/27 (Titel ohne Gruppenangabe, wie auf /courses/)
+// Lehre im WiSe 2026/27 (Titel ohne Gruppenangabe, Reihenfolge wie auf /courses/, Lisa 03.12.2026)
 $lehre = [
     ['Vorlesung', 'Grundlagen der Sozialpolitik'],
-    ['Übung', 'Soziale Arbeit als Sprachrohr Sozialer Bewegungen'],
-    ['Übung', 'Kapitalismus, Sozialpolitik und die Mandate Sozialer Arbeit'],
     ['Seminar', 'Forschungswerkstatt: Sozialarbeiter als Akteure der Familienpolitik'],
     ['Seminar', 'Projektwerkstatt: Gewerkschaftliche Organisierung in der Sozialen Arbeit'],
+    ['Übung', 'Kapitalismus, Sozialpolitik und die Mandate Sozialer Arbeit'],
+    ['Übung', 'Soziale Arbeit als Sprachrohr Sozialer Bewegungen'],
 ];
 $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-erziehung/ppages/lisa-yashodhara-haller/';
 ?>
@@ -68,11 +68,10 @@ $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-
     <div class="v01-container v01-hero__inner">
         <div class="v01-hero__text">
             <p class="v01-eyebrow">Sozialpolitik · Soziale Dienste · Elternschaft</p>
-            <h1 class="v01-h1">Prof. Dr. Lisa Yashodhara Haller</h1>
+            <h1 class="v01-h1 v01-name">Prof. Dr. Lisa Yashodhara Haller</h1>
             <p class="v01-lead">Professorin für Sozialpolitik, Ökonomie sozialer Einrichtungen und sozialer Dienste. Sie forscht, lehrt und berät zu Sozialpolitik, der Ökonomie sozialer Dienste sowie zu Familien- und Geschlechterverhältnissen.</p>
             <div class="v01-hero__actions">
                 <a class="v01-btn v01-btn--primary" href="<?= v01_url('publikationen') ?>">Publikationen <?= v01_arrow() ?></a>
-                <a class="v01-btn v01-btn--ghost" href="<?= v01_url('kontakt') ?>">Vortrag oder Workshop anfragen</a>
             </div>
         </div>
         <figure class="v01-hero__figure">
@@ -106,10 +105,10 @@ $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-
     <div class="v01-container v01-profile">
         <img class="v01-profile__img" src="/images/v01/profil-lisa-haller.webp" width="500" height="620" loading="lazy" alt="Lisa Yashodhara Haller zwischen zwei Säulen">
         <div class="v01-profile__text">
-            <p class="v01-eyebrow v01-eyebrow--light">Profil</p>
+            <p class="v01-eyebrow v01-eyebrow--light">About</p>
             <blockquote class="v01-quote">„Eigentlich können wir leben, wie wir wollen! Und dennoch unterliegen unsere Entscheidungen einer sozialstaatlichen Steuerung.“</blockquote>
             <p class="v01-profile__lead">Seit März 2025 ist Lisa Yashodhara Haller Professorin am Fachbereich Soziale Arbeit, Bildung und Erziehung der Hochschule Neubrandenburg. Sie forscht seit 2007 im Bereich der Grundlagen-, Praxis- und Transferforschung.</p>
-            <a class="v01-link v01-link--light" href="<?= v01_url('profil') ?>">Zum Profil <?= v01_arrow() ?></a>
+            <a class="v01-link v01-link--light" href="<?= v01_url('profil') ?>">Mehr über mich <?= v01_arrow() ?></a>
         </div>
     </div>
 </section>
@@ -174,24 +173,6 @@ $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-
             </li>
             <?php endforeach; ?>
         </ul>
-    </div>
-</section>
-
-<section class="v01-section v01-section--rose v01-section--lined-rose">
-    <div class="v01-container v01-inquiry">
-        <picture>
-            <source type="image/webp" srcset="/images/v01/vortrag-lisa-haller.webp">
-            <img class="v01-inquiry__img" src="/images/v01/vortrag-lisa-haller.jpg" width="1137" height="1280" loading="lazy" alt="Lisa Yashodhara Haller bei einem Vortrag am Rednerpult">
-        </picture>
-        <div class="v01-inquiry__text">
-            <p class="v01-eyebrow">Für Veranstalter*innen</p>
-            <h2 class="v01-h2">Vorträge, Workshops und Beratung</h2>
-            <p class="v01-inquiry__lead">Für Konferenzen, Fachverbände, Unternehmen und Einrichtungen der Sozialen Arbeit, zu Sozialpolitik, Elternschaft und Geschlecht.</p>
-            <div class="v01-inquiry__actions">
-                <a class="v01-btn v01-btn--primary" href="<?= v01_url('kontakt') ?>">Anfrage senden</a>
-                <a class="v01-link mailaddress" href="#" data-name="haller" data-domain="hs-nb" data-tld="de"><noscript>haller [at] hs-nb [dot] de</noscript></a>
-            </div>
-        </div>
     </div>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

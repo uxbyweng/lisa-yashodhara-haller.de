@@ -2,7 +2,7 @@
 // Relaunch v01 – Suche. Serverseitig per GET (?q=…), funktioniert ohne JavaScript; Logik in v01/includes/search.php.
 // Ergebnisseiten nie indexieren: auch nach dem Livegang 'noindex' behalten (dann 'noindex,follow').
 $metaTitle = 'Suche | Prof. Dr. Lisa Yashodhara Haller';
-$metaDesc  = 'Die Website von Prof. Dr. Lisa Yashodhara Haller durchsuchen: Seiten, Forschungsprojekte, Publikationen, Lehre, Vorträge und Medienbeiträge.';
+$metaDesc  = 'Die Website von Prof. Dr. Lisa Yashodhara Haller durchsuchen: Seiten, Projekte, Publikationen, Lehre, Vorträge und Medienbeiträge.';
 $navActive = 'suche';
 $robots    = 'noindex,nofollow';
 
@@ -32,7 +32,7 @@ $maxPerGroup = 25;
                     Suchen
                 </button>
             </div>
-            <p class="v01-searchform__hint" id="v01-search-hint">Durchsucht Seiten, Forschungsprojekte, Publikationen, Lehrveranstaltungen, Vorträge und Medienbeiträge. Bei mehreren Wörtern werden Einträge gezeigt, die alle Wörter enthalten.</p>
+            <p class="v01-searchform__hint" id="v01-search-hint">Durchsucht Seiten, Projekte, Publikationen, Lehrveranstaltungen, Vorträge und Medienbeiträge. Bei mehreren Wörtern werden Einträge gezeigt, die alle Wörter enthalten.</p>
         </form>
     </div>
 </section>
@@ -47,7 +47,7 @@ $maxPerGroup = 25;
             <p class="v01-search__status">Keine Treffer für „<?= $e($q) ?>“.</p>
             <p>Versuchen Sie ein anderes oder kürzeres Wort, oder sehen Sie direkt auf den Seiten nach:</p>
             <ul class="v01-search__pages">
-                <?php foreach (['profil' => 'Profil', 'forschung' => 'Forschung', 'publikationen' => 'Publikationen', 'lehre' => 'Lehre', 'vortraege' => 'Vorträge', 'medien' => 'Medien', 'kontakt' => 'Kontakt'] as $key => $label) : ?>
+                <?php foreach (['profil' => 'About', 'forschung' => 'Projekte','publikationen' => 'Publikationen', 'lehre' => 'Lehre', 'vortraege' => 'Vorträge', 'medien' => 'Medien', 'kontakt' => 'Kontakt'] as $key => $label) : ?>
                 <li><a class="v01-link" href="<?= v01_url($key) ?>"><?= $label ?> <?= v01_arrow() ?></a></li>
                 <?php endforeach; ?>
             </ul>

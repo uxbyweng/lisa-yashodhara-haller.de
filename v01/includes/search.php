@@ -12,7 +12,7 @@
 /** Gruppen in Anzeigereihenfolge: Schlüssel => Überschrift. */
 const V01_SEARCH_GROUPS = [
     'seiten'        => 'Seiten',
-    'forschung'     => 'Forschungsprojekte',
+    'forschung'     => 'Projekte',
     'publikationen' => 'Publikationen',
     'lehre'         => 'Lehre',
     'vortraege'     => 'Vorträge und Workshops',
@@ -61,8 +61,8 @@ function v01_search_flatten($value): string {
 function v01_search_pages(): array {
     return [
         ['Startseite',             'home',          'index.php'],
-        ['Profil',                 'profil',        'about/index.php'],
-        ['Forschung',              'forschung',     'projects/index.php'],
+        ['About',                  'profil',        'about/index.php'],
+        ['Projekte',               'forschung',     'projects/index.php'],
         ['Publikationen',          'publikationen', 'publications/index.php'],
         ['Lehre',                  'lehre',         'courses/index.php'],
         ['Vorträge und Workshops', 'vortraege',     'talks-and-workshops/index.php'],
@@ -110,11 +110,11 @@ function v01_search_index(): array {
     $courses = $data('courses.php');
     foreach (['wise', 'sose'] as $sem) {
         foreach ($courses[$sem] as $c) {
-            $add('lehre', $c['title'], trim($c['meta'] . ' ' . $c['desc']), $c['type'] . ' · HS Neubrandenburg', v01_url('lehre'));
+            $add('lehre', $c['title'], trim($c['meta'] . ' ' . v01_search_flatten($c['desc'])), $c['type'] . ' · HS Neubrandenburg', v01_url('lehre'));
         }
     }
     foreach ($courses['archive'] as [$sem, $title, $desc, $inst, $fmt]) {
-        $add('lehre', $title, $desc . ' · ' . $inst . ' · ' . $fmt, 'Frühere Lehre · ' . $sem, v01_url('lehre'));
+        $add('lehre', $title, $desc . ' · ' . $inst . ' · ' . $fmt, 'Lehre vor 2025 · ' . $sem, v01_url('lehre'));
     }
     foreach ($courses['talks'] as [$title, $where]) {
         $add('lehre', $title, $where, 'Gastvortrag / Ringvorlesung', v01_url('lehre'));

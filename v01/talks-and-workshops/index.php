@@ -40,11 +40,10 @@ $formate = [
                 <h1 class="v01-h1 v01-h1--page">Vorträge und Workshops</h1>
                 <p class="v01-lead">Zu Elternschaft, Familienpolitik, Care und feministischer Ökonomie: für Hochschulen, Stiftungen, Verbände, Parteien und die Fachpraxis der Sozialen Arbeit.</p>
                 <div class="v01-hero__actions">
-                    <a class="v01-btn v01-btn--primary" href="<?= v01_url('kontakt') ?>">Vortrag anfragen <?= v01_arrow() ?></a>
                     <a class="v01-btn v01-btn--ghost" href="#archiv">Alle Veranstaltungen</a>
                 </div>
             </div>
-            <figure class="v01-pagehead__figure v01-pagehead__figure--talks">
+            <figure class="v01-pagehead__figure v01-pagehead__figure--talks v01-pagehead__figure--top">
                 <img src="/images/v01/media/vortraege-lisa-haller.webp" width="960" height="540" alt="Lisa Yashodhara Haller hält einen Vortrag am Rednerpult vor Publikum" fetchpriority="high">
             </figure>
         </div>
@@ -113,10 +112,5 @@ $formate = [
     </div>
 </section>
 
-<?php
-$bandTitle = 'Sie planen eine Konferenz, Fortbildung oder Diskussion?';
-$bandText  = 'Nennen Sie Anlass, Datum, Format und Zielgruppe. Ich melde mich mit einem Vorschlag.';
-require dirname(__DIR__) . '/includes/inquiry-band.php';
-?>
 <script src="<?= asset('/js/v01-events.js') ?>" defer></script>
 <?php require dirname(__DIR__) . '/includes/footer.php'; ?>

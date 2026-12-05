@@ -802,8 +802,6 @@ body.v01 {
 
 /* ===== Phase 3: Lehre ===== */
 .v01-h2--lg { font-size: clamp(30px, 3.6vw, 40px); line-height: 1.15; }
-.v01-pagehead--gold { background: var(--v01-gold-bg); }
-.v01-pagehead--gold .v01-pagehead__inner { padding-bottom: 80px; }
 .v01-pagehead__grid--center { align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 48px 72px; }
 .v01-pagehead__figure--wide { max-width: 480px; }
 .v01-pagehead__figure--wide img { aspect-ratio: 1137 / 1280; }
@@ -811,19 +809,6 @@ body.v01 {
 .v01-section--lined-top-only { border-top: 1px solid var(--v01-line); }
 .v01-section--talks { padding: 88px 0 104px; }
 .v01-courses-section { padding-top: 88px; padding-bottom: 96px; }
-
-.v01-students {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 28px;
-    background: var(--v01-white);
-    border-top: 4px solid var(--v01-gold-rule);
-}
-.v01-students p { margin: 0; font-size: 16px; color: var(--v01-text-soft); }
-.v01-students__title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--v01-gold); }
-.v01-students__links { display: flex; flex-direction: column; }
-.v01-students__links .v01-link { align-self: flex-start; }
 
 /* Reiter */
 .v01-tabs { flex-wrap: wrap; gap: 0 32px; border-bottom: 1px solid var(--v01-line-strong); }
@@ -1655,4 +1640,36 @@ body.v01 {
     .v01-searchform__btn { justify-content: center; }
     .v01-section--search { padding-top: 40px; padding-bottom: 72px; }
     .v01-result__title { font-size: 20px; }
+}
+
+/* ===== Name ohne Silbentrennung (Lisa, 03.12.2026): „Yashodhara“ nie mit Trennstrich umbrechen =====
+   Hebt das automatische hyphens: auto für Überschriften auf; Umbruch nur zwischen den Wörtern, Schriftgröße unverändert. */
+.v01 .v01-name { hyphens: manual; }
+
+/* ===== Seitenköpfe einheitlich (05.12.2026): Eyebrow und h1 auf allen Seiten auf derselben Höhe =====
+   Referenz Publikationen/Projekte (.v01-pagehead__inner--simple): Brotkrumen, 28 px Abstand, Eyebrow mit 16 px margin-top,
+   28 px bis zur h1. Seiten mit Bild (About, Lehre, Vorträge, Kontakt, Projektdetails): Textspalte oben ausrichten
+   statt unten bzw. mittig zum Bild. Mobil (ohne Brotkrumen): Eyebrow 44 px unter der Kopfzeile, 28 px bis zur h1. */
+.v01-pagehead__inner { gap: 28px; }
+.v01-pagehead__text { align-self: start; }
+.v01-pagehead__text > .v01-eyebrow { margin-top: 16px; }
+@media (min-width: 861px) {
+    .v01-pagehead__inner > .v01-stats { margin-top: 44px; } /* Vorträge: Abstand Kopf → Kennzahlen bleibt wie bisher (28 + 44 = 72 px) */
+}
+@media (max-width: 860px) {
+    .v01-pagehead__inner:has(.v01-pagehead__grid--imgfirst) { padding-top: 28px; }
+    .v01-pagehead__grid--imgfirst .v01-pagehead__text > .v01-eyebrow { margin-bottom: 12px; }
+}
+/* Startseite (Desktop): keine Brotkrumen, daher beginnt die Eyebrow genau auf der Höhe, auf der die Brotkrumen-Schrift
+   der Unterseiten steht (56 px Innenabstand + Zentrierung der 14-px-Zeile in der 44 px hohen Brotkrumen-Zeile).
+   Textspalte oben statt mittig zum Porträt. Mobil unverändert (Porträt steht dort vor dem Text). */
+@media (min-width: 861px) {
+    .v01-hero__inner { padding-top: 56px; }
+    .v01-hero__text { align-self: start; }
+    .v01-hero__text > .v01-eyebrow:first-child { margin-top: calc((44px - 1lh) / 2); }
+}
+/* Bühnenfoto oben bündig wie das Porträt der Startseite (Desktop): 56 px unter der Kopfzeile, also neben den Brotkrumen.
+   Das Foto wird um Brotkrumen-Zeile (44 px) + Abstand (28 px) nach oben gezogen. Genutzt auf Lehre und Vorträge. Mobil unverändert. */
+@media (min-width: 861px) {
+    .v01-pagehead__figure--top { align-self: start; margin-top: -72px; }
 }

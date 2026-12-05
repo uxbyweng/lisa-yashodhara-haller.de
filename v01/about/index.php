@@ -1,6 +1,6 @@
 <?php
-// Relaunch v01 – Profil. Inhalte aus /about/index.php, Layout aus dem Entwurf (Profil – Desktop).
-$metaTitle = 'Profil | Prof. Dr. Lisa Yashodhara Haller';
+// Relaunch v01 – About (im Entwurf „Profil“, auf Lisas Wunsch 03.12.2026 wieder „About“). Inhalte aus /about/index.php, Layout aus dem Entwurf (Profil – Desktop).
+$metaTitle = 'About | Prof. Dr. Lisa Yashodhara Haller';
 $metaDesc  = 'Ich forsche, berate und lehre rund um die Themen Sozialpolitik, Elternschaft und Geschlecht.';
 $ogImg     = 'og_profile.jpg';
 $navActive = 'profil';
@@ -29,11 +29,11 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 ?>
 <section class="v01-pagehead">
     <div class="v01-container v01-pagehead__inner">
-        <?= v01_breadcrumb([['Profil']]) ?>
+        <?= v01_breadcrumb([['About']]) ?>
         <div class="v01-pagehead__grid v01-pagehead__grid--imgfirst">
             <div class="v01-pagehead__text">
-                <p class="v01-eyebrow">Profil</p>
-                <h1 class="v01-h1 v01-h1--page">Lisa Yashodhara Haller</h1>
+                <p class="v01-eyebrow">About</p>
+                <h1 class="v01-h1 v01-h1--page v01-name">Lisa Yashodhara Haller</h1>
                 <p class="v01-lead">Professorin für Sozialpolitik, Ökonomie sozialer Einrichtungen und sozialer Dienste an der Hochschule Neubrandenburg</p>
                 <p class="v01-pagehead__question">Wie regulieren staatliche Steuerungsinstrumente unser Privatleben? In welcher Weise werden Handlungsmöglichkeiten durch den Staat geöffnet und geschlossen? Und für wen?</p>
             </div>
@@ -86,7 +86,7 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             <p>Ein besonderes Anliegen in der Fort- und Weiterbildung sowie der Supervision von Fachkräften der elternbezogenen Beratung ist mir die Sensibilisierung für die Herausforderungen unseres Wirtschaftssystems, dem Kapitalismus, und den darauf entstehenden geschlechterbezogenen Konflikten von Paaren in unterschiedlichen Stadien der Elternschaft.</p>
             <div class="v01-prose__actions">
                 <a class="v01-btn v01-btn--primary" href="<?= v01_url('publikationen') ?>">Publikationen <?= v01_arrow() ?></a>
-                <a class="v01-btn v01-btn--ghost" href="<?= v01_url('forschung') ?>">Forschungsprojekte</a>
+                <a class="v01-btn v01-btn--ghost" href="<?= v01_url('forschung') ?>">Projekte</a>
             </div>
         </article>
     </div>
@@ -128,5 +128,4 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     </div>
 </section>
 
-<?php require dirname(__DIR__) . '/includes/inquiry-band.php'; ?>
 <?php require dirname(__DIR__) . '/includes/footer.php'; ?>

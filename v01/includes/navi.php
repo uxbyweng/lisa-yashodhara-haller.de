@@ -8,8 +8,8 @@
  * Desktop bis 1180 px nur Lupe (leere Suche öffnet die Suchseite), mobil volle Breite im Menü. $navSearch belegt das Feld vor.
  */
 $navItems = [
-    'profil'        => ['Profil',         'petrol'],
-    'forschung'     => ['Forschung',      'red'],
+    'profil'        => ['About',          'petrol'],
+    'forschung'     => ['Projekte',       'red'],
     'publikationen' => ['Publikationen',  'red'],
     'lehre'         => ['Lehre',          'gold'],
     'vortraege'     => ['Vorträge',       'gold'],
