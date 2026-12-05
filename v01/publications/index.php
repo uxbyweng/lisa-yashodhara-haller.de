@@ -13,6 +13,9 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $typeLabel = ['buch' => 'Buch', 'beitrag' => 'Beitrag', 'transfer' => 'Transfer', 'rezension' => 'Rezension', 'bericht' => 'Tagungsbericht'];
 $chips = ['alle' => 'Alle', 'buch' => 'Bücher', 'beitrag' => 'Beiträge', 'transfer' => 'Transfer', 'rezension' => 'Rezensionen', 'bericht' => 'Tagungsberichte'];
 
+// Cover (images/v01/publications/<cover>.webp) oder Standardbild
+$coverSrc = static fn(array $p): string => !empty($p['cover']) ? '/images/v01/publications/' . $p['cover'] . '.webp' : '/images/v01/publications/default.svg';
+
 $counts = ['alle' => count($pubs)];
 foreach ($pubs as $p) { $counts[$p['type']] = ($counts[$p['type']] ?? 0) + 1; }
 
@@ -35,8 +38,10 @@ foreach ($pubs as $p) {
         'title'  => $parts[0],
         'sub'    => $parts[1] ?? '',
         'meta'   => ($buchMeta[$p['href']] ?? $p['source']) . ' · ' . $p['y'],
-        'href'   => $p['href'],
+        'href'   => !empty($p['id']) ? '#' . $p['id'] : $p['href'], // Sprung zum Eintrag unten (wird dort aufgeklappt), sonst Verlag
+        'ext'    => empty($p['id']),
         'oa'     => !empty($p['oa']),
+        'cover'  => $coverSrc($p),
     ];
 }
 
@@ -59,11 +64,14 @@ foreach ($pubs as $p) { $byYear[$p['y']][] = $p; }
         <ul class="v01-bookcards">
             <?php foreach ($buecher as $b) : ?>
             <li>
-                <a class="v01-bookcard" href="<?= $e($b['href']) ?>" target="_blank" rel="noopener noreferrer">
-                    <span class="v01-bookcard__labels"><span class="v01-bookcard__kind"><?= $b['kind'] ?></span><?php if ($b['oa']) : ?><span class="v01-bookcard__oa">Open Access</span><?php endif; ?></span>
-                    <span class="v01-bookcard__title"><?= $e($b['title']) ?><span class="v01-sr"> (öffnet in neuem Tab)</span></span>
-                    <?php if ($b['sub'] !== '') : ?><span class="v01-bookcard__sub"><?= $e($b['sub']) ?></span><?php endif; ?>
-                    <span class="v01-bookcard__meta"><?= $e($b['meta']) ?></span>
+                <a class="v01-bookcard v01-bookcard--cover" href="<?= $e($b['href']) ?>"<?= $b['ext'] ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
+                    <img class="v01-bookcard__cover" src="<?= $e($b['cover']) ?>" width="104" height="147" alt="" loading="lazy">
+                    <span class="v01-bookcard__text">
+                        <span class="v01-bookcard__labels"><span class="v01-bookcard__kind"><?= $b['kind'] ?></span><?php if ($b['oa']) : ?><span class="v01-bookcard__oa">Open Access</span><?php endif; ?></span>
+                        <span class="v01-bookcard__title"><?= $e($b['title']) ?><?php if ($b['ext']) : ?><span class="v01-sr"> (öffnet in neuem Tab)</span><?php endif; ?></span>
+                        <?php if ($b['sub'] !== '') : ?><span class="v01-bookcard__sub"><?= $e($b['sub']) ?></span><?php endif; ?>
+                        <span class="v01-bookcard__meta"><?= $e($b['meta']) ?></span>
+                    </span>
                 </a>
             </li>
             <?php endforeach; ?>
@@ -97,19 +105,33 @@ foreach ($pubs as $p) { $byYear[$p['y']][] = $p; }
                 <ol class="v01-publist">
                     <?php foreach ($items as $p) :
                         $line = $p['authors'] . ' (' . $p['y'] . ')' . ($p['source'] !== '' ? '. ' . $p['source'] : '');
-                        $cite = $p['authors'] . ' (' . $p['y'] . '): ' . $p['title'] . '. ' . $p['source'] . '.';
+                        $cite = $p['authors'] . ' (' . $p['y'] . '): ' . rtrim($p['title'], '.') . '.' . ($p['source'] !== '' ? ' ' . rtrim($p['source'], '.') . '.' : '');
                     ?>
-                    <li class="v01-pub" data-type="<?= $p['type'] ?>" data-search="<?= $e(mb_strtolower($p['authors'] . ' ' . $p['title'] . ' ' . $p['source'] . ' ' . $p['y'] . ' ' . $typeLabel[$p['type']])) ?>">
-                        <div class="v01-pub__body">
-                            <p class="v01-pub__labels"><span class="v01-pub__type v01-pub__type--<?= $p['type'] ?>"><?= $typeLabel[$p['type']] ?></span><?php if (!empty($p['oa'])) : ?><span class="v01-pub__oa">Open Access</span><?php endif; ?></p>
-                            <p class="v01-pub__title"><?= $e($p['title']) ?></p>
-                            <p class="v01-pub__cite" data-cite="<?= $e($cite) ?>"><?= $e($line) ?></p>
-                        </div>
-                        <?php if ($p['href'] !== '') : ?>
-                        <div class="v01-pub__actions">
-                            <a class="v01-iconbtn" href="<?= $e($p['href']) ?>" target="_blank" rel="noopener noreferrer" title="Zur Publikation"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"></path><path d="M11 13l9 -9"></path><path d="M15 4h5v5"></path></svg><span class="v01-sr">Zur Publikation: <?= $e($p['title']) ?> (öffnet in neuem Tab)</span></a>
-                        </div>
-                        <?php endif; ?>
+                    <li class="v01-pub"<?= !empty($p['id']) ? ' id="' . $e($p['id']) . '"' : '' ?> data-type="<?= $p['type'] ?>" data-search="<?= $e(mb_strtolower($p['authors'] . ' ' . $p['title'] . ' ' . $p['source'] . ' ' . $p['y'] . ' ' . $typeLabel[$p['type']])) ?>">
+                        <?php // Aufklappbar (details/summary, ohne JavaScript nutzbar): zu = kleines Cover, Art, Titel, Kurzangabe; offen = großes Cover, Literaturangabe, Link, Zitieren ?>
+                        <details class="v01-pub__details">
+                            <summary class="v01-pub__summary">
+                                <img class="v01-pub__cover<?= empty($p['cover']) ? ' v01-pub__cover--default' : '' ?>" src="<?= $e($coverSrc($p)) ?>" width="48" height="68" alt="" loading="lazy">
+                                <span class="v01-pub__body">
+                                    <span class="v01-pub__labels"><span class="v01-pub__type v01-pub__type--<?= $p['type'] ?>"><?= $typeLabel[$p['type']] ?></span><?php if (!empty($p['oa'])) : ?><span class="v01-pub__oa">Open Access</span><?php endif; ?></span>
+                                    <span class="v01-pub__title"><?= $e($p['title']) ?></span>
+                                    <span class="v01-pub__cite"><?= $e($line) ?></span>
+                                </span>
+                                <span class="v01-pub__sign" aria-hidden="true"></span>
+                            </summary>
+                            <div class="v01-pub__more">
+                                <img class="v01-pub__cover-large" src="<?= $e($coverSrc($p)) ?>" width="104" height="147" alt="" loading="lazy">
+                                <div class="v01-pub__detail">
+                                    <p class="v01-pub__reflabel">Literaturangabe</p>
+                                    <p class="v01-pub__ref" data-cite="<?= $e($cite) ?>"><?= $e($cite) ?></p>
+                                    <div class="v01-pub__actions">
+                                        <?php if ($p['href'] !== '') : ?>
+                                        <a class="v01-btn v01-btn--ghost v01-pub__btn" href="<?= $e($p['href']) ?>" target="_blank" rel="noopener noreferrer">Zur Publikation <?= v01_arrow('up-right') ?><span class="v01-sr"> (öffnet in neuem Tab): <?= $e($p['title']) ?></span></a>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
                     </li>
                     <?php endforeach; ?>
                 </ol>

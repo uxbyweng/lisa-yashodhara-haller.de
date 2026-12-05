@@ -47,30 +47,51 @@
         });
     }
 
-    // Literaturangabe kopieren (nur mit Clipboard-API)
+    // „Zitieren“: Literaturangabe kopieren (nur mit Clipboard-API; die Angabe steht ohnehin sichtbar in der aufgeklappten Ansicht)
     if (navigator.clipboard && navigator.clipboard.writeText) {
         items.forEach(function (li) {
             var cite = li.querySelector("[data-cite]");
             var actions = li.querySelector(".v01-pub__actions");
-            if (!cite) { return; }
-            if (!actions) {
-                actions = document.createElement("div");
-                actions.className = "v01-pub__actions";
-                li.appendChild(actions);
-            }
+            if (!cite || !actions) { return; }
             var btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "v01-iconbtn v01-iconbtn--text";
-            btn.title = "Literaturangabe kopieren";
-            btn.innerHTML = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg><span class="v01-iconbtn__label">Zitieren</span><span class="v01-sr"> Literaturangabe kopieren</span>';
+            btn.className = "v01-btn v01-btn--ghost v01-pub__btn";
+            btn.innerHTML = '<svg class="v01-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg><span class="v01-pub__btnlabel">Zitieren</span><span class="v01-sr"> (Literaturangabe kopieren)</span>';
+            var status = document.createElement("span");
+            status.className = "v01-sr";
+            status.setAttribute("aria-live", "polite");
             btn.addEventListener("click", function () {
                 navigator.clipboard.writeText(cite.dataset.cite).then(function () {
-                    var label = btn.querySelector(".v01-iconbtn__label");
+                    var label = btn.querySelector(".v01-pub__btnlabel");
                     label.textContent = "Kopiert";
-                    setTimeout(function () { label.textContent = "Zitieren"; }, 1800);
+                    status.textContent = "Literaturangabe kopiert";
+                    setTimeout(function () { label.textContent = "Zitieren"; status.textContent = ""; }, 1800);
                 });
             });
-            actions.insertBefore(btn, actions.firstChild);
+            actions.appendChild(btn);
+            actions.appendChild(status);
         });
     }
+
+    // Sprung zu einem Eintrag (#id, z. B. von der Startseite oder den Bücher-Kacheln): Filter zurücksetzen, falls er ausgeblendet ist,
+    // Eintrag aufklappen, hinscrollen und den Fokus auf die Zeile setzen. Ohne JavaScript springt der Browser zum zugeklappten Eintrag.
+    function openFromHash(scroll) {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var li = id ? document.getElementById(id) : null;
+        if (!li || !li.classList.contains("v01-pub")) { return; }
+        if (li.hidden && reset) { reset.click(); }
+        var details = li.querySelector("details");
+        if (details) { details.open = true; }
+        if (scroll) { li.scrollIntoView({ block: "start" }); }
+        var summary = li.querySelector("summary");
+        if (summary) { summary.focus({ preventScroll: true }); }
+    }
+    window.addEventListener("hashchange", function () { openFromHash(true); });
+    // Kacheln mit demselben Ziel erneut angeklickt: hashchange feuert nicht, deshalb auch beim Klick öffnen
+    [].slice.call(document.querySelectorAll('.v01-bookcard[href^="#"]')).forEach(function (a) {
+        a.addEventListener("click", function () {
+            if (a.getAttribute("href") === location.hash) { openFromHash(true); }
+        });
+    });
+    openFromHash(true);
 })();

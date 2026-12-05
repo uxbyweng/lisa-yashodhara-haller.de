@@ -3,16 +3,21 @@
  * Publikationsliste (Relaunch v01). Quelle: publications/index.php (alte Seite), Stand 27.11.2026.
  * type: buch | beitrag | transfer | rezension | bericht. Reihenfolge = Anzeigereihenfolge (Jahre absteigend).
  * Pflege: neue Einträge oben im jeweiligen Jahr einfügen. 'oa' => true markiert Open Access.
+ * 'cover' = Dateiname ohne Endung in images/v01/publications/ (WebP, 208 × 294 px, Seitenverhältnis 48:68); fehlt er, zeigt die Seite default.svg.
+ * Beiträge in Sammelbänden tragen das Cover des Bandes. Cover von den Verlagsseiten bzw. der DNB (Stand 05.12.2026).
+ * 'id' = feste Sprungadresse (/v01/publications/#<id>), auf die Startseite und Bücher-Kacheln verlinken; nicht ändern, sonst brechen Links.
  */
 return array (
   0 => 
   array (
     'y' => 2026,
+    'id' => 'familie-sorge-und-recht',
     'type' => 'buch',
     'authors' => 'Felix Gallinger, Julia Böcker, Manuel Bolz, Maya Halatcheva-Trapp, Lisa Yashodhara Haller (Hrsg.)',
     'title' => 'Familie, Sorge und Recht. Theoretische und empirische Verhältnisbestimmungen',
     'source' => 'Bielefeld: transcript',
     'href' => 'https://doi.org/10.14361/9783839473696',
+    'cover' => 'familie-sorge-und-recht',
     'oa' => true,
   ),
   1 => 
@@ -23,6 +28,7 @@ return array (
     'title' => 'Geld, Geschlecht und soziale Sicherung: Selektive Emanzipation in der Familienpolitik seit dem Siebten Familienbericht',
     'source' => 'In: Archiv für Wissenschaft und Praxis der Sozialen Arbeit, Heft 4/2026',
     'href' => 'https://www.deutscher-verein.de/shop/produktdetail/archiv-42026-20-jahre-siebter-familienbericht-familienpolitik-auf-dem-pruefstand/',
+    'cover' => 'dv-archiv-4-2026',
   ),
   2 => 
   array (
@@ -32,6 +38,7 @@ return array (
     'title' => 'Wenn Recht Mütter adressiert. Zur sozialen Herstellung von Geschlecht in elternbezogenen Beratungskontexten',
     'source' => 'In: Sozial Extra, 50 (4)',
     'href' => 'https://doi.org/10.1007/s12054-026-00890-9',
+    'cover' => 'sozial-extra',
   ),
   3 => 
   array (
@@ -41,17 +48,20 @@ return array (
     'title' => 'Wie Recht zur Praxis wird. Eine Problemskizze zur geschlechtlichen Übersetzung von Recht in der Kinder- und Jugendhilfe',
     'source' => 'In: Gallinger, Felix; Böcker, Julia; Bolz, Manuel; Halatcheva-Trapp, Maya; Haller, Lisa Yashodhara (Hrsg.): Familie, Sorge und Recht. Theoretische und empirische Verhältnisbestimmungen. Bielefeld: transcript',
     'href' => 'https://doi.org/10.14361/9783839473696',
+    'cover' => 'familie-sorge-und-recht',
   ),
   // 4: Kahlert-Beitrag „Paradoxien staatlicher Gleichstellung …“ (Springer VS, im Erscheinen) am 01.12.2026
   // auf Wunsch von Lisa entfernt, noch nicht erschienen. Wieder aufnehmen, sobald erschienen (Daten in der Git-Historie).
   5 => 
   array (
     'y' => 2024,
+    'id' => 'materialistischer-feminismus',
     'type' => 'buch',
     'authors' => 'Christina Engelmann, Lisa Yashodhara Haller (Hrsg.)',
     'title' => 'Materialistischer Feminismus – Gegenwartsanalysen zu Geschlecht im Kapitalismus',
     'source' => 'Frankfurt am Main/New York: Campus',
     'href' => 'https://www.campus.de/e-books/wissenschaft/soziologie/materialistischer_feminismus-18348.html',
+    'cover' => 'materialistischer-feminismus',
   ),
   6 => 
   array (
@@ -70,6 +80,7 @@ return array (
     'title' => 'Wenn die Verhältnisse unantastbar erscheinen - Familie als Ort von Selbstermächtigung und kollektiver Praxis',
     'source' => 'In: Broll, Mirko, Fleischmann (Hrsg.) Handeln in einer schlechten Welt. Zur Praxis der Kritik. Bertz+Fischer. S185-206',
     'href' => 'https://www.bertz-fischer.de/handeln',
+    'cover' => 'handeln-schlechte-welt',
   ),
   8 => 
   array (
@@ -79,6 +90,7 @@ return array (
     'title' => 'Die soziale Ungleichheit der Geschlechter: Zum Nutzen der Marx’schen Methode für die aktuelle Geschlechterforschung',
     'source' => 'In: Engelmann, Christina; Haller, Lisa Yashodhara (Hrsg.): Materialistischer Feminismus – Gegenwartsanalysen zu Geschlecht im Kapitalismus. Frankfurt am Main/New York: Campus, 103-120',
     'href' => 'https://www.campus.de/e-books/wissenschaft/soziologie/materialistischer_feminismus-18348.html',
+    'cover' => 'materialistischer-feminismus',
   ),
   9 => 
   array (
@@ -88,6 +100,7 @@ return array (
     'title' => 'Geschlecht im Krisenhaften Kapitalismus der Gegenwart. Zur Einleitung',
     'source' => 'In: Engelmann, Christina; Haller, Lisa Yashodhara (Hrsg.): Materialistischer Feminismus – Gegenwartsanalysen zu Geschlecht im Kapitalismus. Frankfurt am Main/New York: Campus. 07-23',
     'href' => 'https://www.campus.de/e-books/wissenschaft/soziologie/materialistischer_feminismus-18348.html',
+    'cover' => 'materialistischer-feminismus',
   ),
   10 => 
   array (
@@ -97,15 +110,18 @@ return array (
     'title' => 'Zur Aktualität Materialistischer Feminismen',
     'source' => 'In: Engelmann, Christina; Haller, Lisa Yashodhara (Hrsg.): Materialistischer Feminismus – Gegenwartsanalysen zu Geschlecht im Kapitalismus. Frankfurt am Main/New York: Campus',
     'href' => 'https://www.campus.de/e-books/wissenschaft/soziologie/materialistischer_feminismus-18348.html',
+    'cover' => 'materialistischer-feminismus',
   ),
   11 => 
   array (
     'y' => 2023,
+    'id' => 'materializing-feminism',
     'type' => 'buch',
     'authors' => 'Friederike Beier, Lisa Yashodhara Haller, Lea Haneberg (Hrsg.)',
     'title' => 'materializing feminism. Positionierungen zu Ökonomie, Staat und Identität',
     'source' => '3. aktualisierte Auflage, Münster: Unrast Verlag',
     'href' => 'https://unrast-verlag.de/produkt/materializing-feminism/',
+    'cover' => 'materializing-feminism',
   ),
   12 => 
   array (
@@ -115,6 +131,7 @@ return array (
     'title' => 'Reproduktionsmedizin neu denken: In-Vitro-Fertilisation und Präimplantationsdiagnostik',
     'source' => 'In: PRiNa Politiken der Reproduktion (Hrsg.): Körper, Kinder, Kassensturz. Handlungsempfehlungen für die Umsetzung des Koalitionsvertrags. Policy-Paper-Reihe des Gunda-Werner-Institut der Heinrich-Böll-Stiftung',
     'href' => 'https://www.boell.de/de/2023/09/06/reproduktionsmedizin-neu-denken',
+    'cover' => 'koerper-kinder-kassensturz',
   ),
   13 => 
   array (
@@ -160,6 +177,7 @@ return array (
     'title' => 'Kapital – Staat – Geschlecht. Eine theoretische Analyse der Vermittlungszusammenhänge',
     'source' => 'In: Friederike Beier, Lisa Yashodhara Haller, Lea Haneberg (Hrsg.): materializing feminism. Positionierungen zu Ökonomie, Staat und Identität. 3. aktualisierte Auflage, Münster: Unrast Verlag. S.61-84',
     'href' => 'https://www.researchgate.net/publication/335528968_Kapital_-_Staat_-_Geschlecht_Eine_theoretische_Analyse_der_Vermittlungszusammenhange',
+    'cover' => 'materializing-feminism',
   ),
   18 => 
   array (
@@ -169,15 +187,18 @@ return array (
     'title' => 'Plädoyer für einen materialistischen Feminismus',
     'source' => 'In: Friederike Beier, Lisa Yashodhara Haller, Lea Haneberg (Hrsg.): materializing feminism. Positionierungen zu Ökonomie, Staat und Identität. 2. aktualisierte Auflage, Münster: Unrast Verlag. S.7-14',
     'href' => '/downloads/plaedoyer_f_einen_materialistischen_feminismus.pdf',
+    'cover' => 'materializing-feminism',
   ),
   19 => 
   array (
     'y' => 2022,
+    'id' => 'handbuch-feministische-perspektiven-auf-elternschaft',
     'type' => 'buch',
     'authors' => 'Lisa Yashodhara Haller, Alicia Schlender (Hrsg.)',
     'title' => 'Handbuch Feministische Perspektiven auf Elternschaft',
     'source' => 'Opladen: Barbara Budrich Verlag',
     'href' => 'https://shop.budrich.de/produkt/handbuch-feministische-perspektiven-auf-elternschaft/',
+    'cover' => 'handbuch-elternschaft',
   ),
   20 => 
   array (
@@ -205,6 +226,7 @@ return array (
     'title' => 'Politiken der Reproduktionssicherung. Die Funktion staatlicher Interventionen für die Entstehung und Erhaltung menschlichen Lebens',
     'source' => 'In: Fröhlich, Marie; Schulz, Ronja; Wolf, Katharina (Hrsg.): Politiken der Reproduktion. Umkämpfte Forschungsperspektiven und Praxisfelder. Bielefeld: transcript, S. 83–97',
     'href' => 'https://doi.org/10.14361/9783839452721',
+    'cover' => 'politiken-der-reproduktion',
   ),
   23 => 
   array (
@@ -223,6 +245,7 @@ return array (
     'title' => 'Gleichstellung als professionelles Mandat der Sozialen Arbeit. Als zentraler gleichstellungspolitischer Akteur stehen Sozialarbeiter*innen vor besonderen Herausforderungen der Selbstreflexion',
     'source' => 'SIÖ – Fachzeitschrift für Soziale Arbeit in Österreich. Themenschwerpunkt. Professionalisierung Sozialer Arbeit, S.8-18',
     'href' => 'https://obds.at/dokumente/berufliche-identitaet-sioe-1-2022/',
+    'cover' => 'sioe',
   ),
   25 => 
   array (
@@ -232,6 +255,7 @@ return array (
     'title' => 'Doing Family by Doing Gender',
     'source' => 'In: Lisa Yashodhara Haller, Alicia Schlender (Hrsg.) Handbuch Feministische Perspektiven auf Elternschaft. Opladen: Barbara Budrich Verlag, 101-112',
     'href' => 'https://feministische-eltern.de/einblicke/anna-buschmeyer-lisa-yashodhara-haller-doing-family-by-doing-gender/',
+    'cover' => 'handbuch-elternschaft',
   ),
   26 => 
   array (
@@ -241,6 +265,7 @@ return array (
     'title' => 'Unterhalt',
     'source' => 'In: Lisa Yashodhara Haller, Alicia Schlender (Hrsg.) Handbuch Feministische Perspektiven auf Elternschaft. Opladen: Barbara Budrich Verlag, S.149-162',
     'href' => 'https://feministische-eltern.de/einblicke/lisa-yashodhara-haller-unterhalt/',
+    'cover' => 'handbuch-elternschaft',
   ),
   27 => 
   array (
@@ -250,6 +275,7 @@ return array (
     'title' => 'Eltern-Kind-Zuordnung',
     'source' => 'In: Lisa Yashodhara Haller, Alicia Schlender (Hrsg.) Handbuch Feministische Perspektiven auf Elternschaft. Opladen: Barbara Budrich Verlag, 127-139',
     'href' => 'https://feministische-eltern.de/einblicke/lisa-yashodhara-haller-eltern-kind-zuordnung/',
+    'cover' => 'handbuch-elternschaft',
   ),
   28 => 
   array (
@@ -268,6 +294,7 @@ return array (
     'title' => '„Elternzeit … das gönn ich mir!“ Wie junge Mütter fürsorgebedingte Arbeitsmarktaktivierung vor dem Hintergrund einer aktivierenden Arbeitsmarktpolitik verarbeiten',
     'source' => 'In: Helga Krüger-Kirn, Leila Zoe Tichy (Hrsg): Elternschaft und Gender Trouble. Geschlechterkritische Perspektiven auf den Wandel von Familie. Opladen: Barbara Budrich Verlag, S. 40-58',
     'href' => 'https://shop.budrich.de/produkt/elternschaft-und-gender-trouble/',
+    'cover' => 'elternschaft-gender-trouble',
   ),
   30 => 
   array (
@@ -281,11 +308,13 @@ return array (
   31 => 
   array (
     'y' => 2018,
+    'id' => 'elternschaft-im-kapitalismus',
     'type' => 'buch',
     'authors' => 'Lisa Yashodhara Haller',
     'title' => 'Elternschaft im Kapitalismus – Staatliche Einflussfaktoren auf die Arbeitsteilung junger Eltern',
     'source' => 'Frankfurt am Main/New York: Campus',
     'href' => 'https://www.campus.de/buecher-campus-verlag/wissenschaft/soziologie/elternschaft_im_kapitalismus-14263.html',
+    'cover' => 'elternschaft-im-kapitalismus',
   ),
   32 => 
   array (
@@ -331,6 +360,7 @@ return array (
     'title' => 'Subjektive Verarbeitungen von Aktivierung in prekären Lebenslagen',
     'source' => 'In: SOZIALE PASSAGEN. Journal für Empirie und Theorie Sozialer Arbeit. Wiesbaden: Springer Fachmedien. S. 370-377',
     'href' => 'https://link.springer.com/article/10.1007/s12592-015-0205-y',
+    'cover' => 'soziale-passagen',
   ),
   37 => 
   array (
@@ -340,6 +370,7 @@ return array (
     'title' => 'Care, Wert und der Wohlfahrtsstaat. Plädoyer für die Berücksichtigung des Staates als zentraler Akteur der politischen Ökonomie',
     'source' => 'In: Denknetz Jahrbuch 2013. Care statt Cash. S. 65-74',
     'href' => 'https://www.denknetz.ch/wp-content/uploads/2017/07/Haller_Chorus_in_Care_statt_Crash.pdf',
+    'cover' => 'denknetz-2013',
   ),
   38 => 
   array (
@@ -349,15 +380,18 @@ return array (
     'title' => 'Brüche zwischen Einstellung und Umsetzung der familialen Arbeitsteilung. Zu Erklärungsmustern und der Bedeutung geschlechtsspezifischer Grenzziehungen',
     'source' => 'In: Friederike Kämpfe, Susanne Boehm (Hrsg.): Anecken und weiterdenken. Aktuelle Beiträge zur Geschlechterforschung. Argument-Verlag. S.119-134',
     'href' => 'https://argument.de/produkt/anecken-und-weiterdenken-aktuelle-beitraegezur-geschlechterforschung/',
+    'cover' => 'anecken',
   ),
   39 => 
   array (
     'y' => 2012,
+    'id' => 'wechselverhaeltnisse-im-wohlfahrtsstaat',
     'type' => 'buch',
     'authors' => 'Mechthild Bereswill, Carmen Figlestahler, Lisa Yashodhara Haller, Marko Perels, Franz Zahradnik (Hrsg.)',
     'title' => 'Wechselverhältnisse im Wohlfahrtsstaat. Dynamiken gesellschaftlicher Justierungsprozesse',
     'source' => 'Münster: Westfälisches Dampfboot',
     'href' => 'https://www.dampfboot-verlag.de/shop/artikel/wechselverhaeltnisse-im-wohlfahrtsstaat',
+    'cover' => 'wechselverhaeltnisse',
   ),
   40 => 
   array (
@@ -367,6 +401,7 @@ return array (
     'title' => 'Alte Wechselverhältnisse vor neuen Herausforderungen – Die Neujustierung der Reproduktionssicherung zwischen Markt, Familien und dem Wohlfahrtsstaat',
     'source' => 'In: Mechthild Bereswill, Carmen Figlestahler, Lisa Yashodhara Haller, Marko Perels und Franz Zahradnik (Hrsg.): Wechselverhältnisse im Wohlfahrtsstaat. Dynamiken gesellschaftlicher Justierungsprozesse. Münster: Westfälisches Dampfboot. S. 81-102',
     'href' => 'https://www.dampfboot-verlag.de/shop/artikel/wechselverhaeltnisse-im-wohlfahrtsstaat',
+    'cover' => 'wechselverhaeltnisse',
   ),
   41 => 
   array (
@@ -376,6 +411,7 @@ return array (
     'title' => 'Wechselverhältnisse im Wohlfahrtsstaat – Eine Einleitung',
     'source' => 'In: Mechthild Bereswill, Carmen Figlestahler, Lisa Yashodhara Haller, Marko Perels und Franz Zahradnik (Hrsg.): Wechselverhältnisse im Wohlfahrtsstaat. Dynamiken gesellschaftlicher Justierungsprozesse. Münster: Westfälisches Dampfboot. S. 8-16',
     'href' => 'https://www.dampfboot-verlag.de/shop/artikel/wechselverhaeltnisse-im-wohlfahrtsstaat',
+    'cover' => 'wechselverhaeltnisse',
   ),
   42 => 
   array (
@@ -385,6 +421,7 @@ return array (
     'title' => 'Einleitung: Subjektives Handeln im sozialpolitischen Wandel - Ein Plädoyer zur Integration verschiedener gesellschaftlicher Ebenen',
     'source' => 'In: Hans-Georg Soeffner (Hrsg.): Verhandlungen des 35. Kongresses der Deutschen Gesellschaft für Soziologie in Frankfurt am Main. Wiesbaden: VS-Verlag. CD-ROM',
     'href' => 'https://link.springer.com/book/10.1007/978-3-531-18971-0',
+    'cover' => 'dgs-2010',
   ),
   43 => 
   array (
@@ -403,6 +440,7 @@ return array (
     'title' => 'Die Reduzierung der Kinderarmut als Rechentrick? Die Situation Unterhaltsberechtigter nach der Reform des Unterhaltsrechts',
     'source' => 'In: Zeitschrift für Sozialreform (ZSR), 57 (1). Stuttgart. Lucius & Lucius. S. 27-52',
     'href' => 'https://www.degruyter.com/document/doi/10.1515/zsr-2011-0103/html',
+    'cover' => 'zsr',
   ),
   45 => 
   array (
@@ -439,6 +477,7 @@ return array (
     'title' => 'Die Reform des Unterhaltsrechts und ihre geschlechterpolitischen Implikationen',
     'source' => 'In: Diana Auth, Eva Buchholz, Stefanie Janczyk (Hrsg.) Selektive Emanzipation. Analysen zur Gleichstellungs- und Familienpolitik. Opladen. Barbara Budrich Verlag. S. 173-194',
     'href' => 'https://shop.budrich.de/produkt/selektive-emanzipation/',
+    'cover' => 'selektive-emanzipation',
   ),
   49 => 
   array (
@@ -448,6 +487,7 @@ return array (
     'title' => 'Unterm Strich: Die Auswirkungen der Rangfolgenänderung im neuen Unterhaltsrecht',
     'source' => 'In: Kirsten Scheiwe, Maria Wersig (Hrsg.) Einer zahlt und eine betreut? Rollenbilder im Kindesunterhaltsrecht im Wandel. Schriften zum Familien- und Erbrecht. Bd. 1. Baden-Baden: Nomos. S. 215-234',
     'href' => 'http://d-nb.info/1001213920/04',
+    'cover' => 'einer-zahlt',
   ),
   50 => 
   array (

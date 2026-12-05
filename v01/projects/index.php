@@ -11,12 +11,8 @@ require dirname(__DIR__) . '/includes/header.php';
 $projects = require dirname(__DIR__) . '/data/projects.php';
 $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 
-// Themen-Kästen: Texte von Lisa (Mail 03.12.2026)
-$schwerpunkte = [
-    ['Sozialpolitik und Wohlfahrtsstaat', 'Woher bezieht der Staat seine Einnahmen, und wie verteilt er Einkommen und Vermögen durch Steuern, Sozialleistungen und öffentliche Ausgaben um? Welche Spielräume hat er dabei durch seine Steuerpolitik, und wie verändert Inflation die Kaufkraft von Einkommen und Sozialleistungen? Wie eröffnet oder begrenzt die Steuerpolitik eines Staates die Handlungsmöglichkeiten seiner Bevölkerung? Wer profitiert? Wer verliert?'],
-    ['Ökonomie sozialer Dienste', 'Welche Aufgaben übernehmen öffentliche und freie Träger bei der Organisation, Finanzierung und Bereitstellung sozialer Dienste? Wie prägen unterschiedliche Finanzierungsformen die Angebote der Träger, die Arbeitsbedingungen und Handlungsspielräume der Fachkräfte sowie den Zugang der Adressat:innen zu Unterstützung? Welche Spannungen entstehen, wenn fachliche Ansprüche und die Bedarfe der Adressat:innen auf begrenzte finanzielle und personelle Ressourcen treffen? Und was bedeutet das für die Praxis für die Organisation Sozialer Dienste?'],
-    ['Liebe, Sex und Sozialpolitik', 'Was haben Liebe, Sex und die Arbeitsteilung von Eltern mit Sozialpolitik zu tun? Wer trägt die Kosten für Kinder? Und wer nimmt sich die Zeit dafür? Welche Aufteilung von Erwerbs- und Sorgearbeit fördern Elterngeld, Kinderbetreuung und Steuerpolitik? Welche Spielräume haben Mütter, welche Väter? Und wie viele Erwachsene braucht es eigentlich, um ein Kind großzuziehen? Wie müsste Erwerbsarbeit organisiert sein, um Sorgearbeit gerecht zu verteilen, damit Eltern Zeit für ihre Kinder, für Liebe und für sich selbst haben und finanziell eigenständig bleiben?'],
-];
+// Themen-Kästen: Texte von Lisa (Mail 03.12.2026), gemeinsam mit der Startseite in v01/data/focus.php
+$schwerpunkte = require dirname(__DIR__) . '/data/focus.php';
 $ranges = ['alle' => 'Alle', '2020' => 'Seit 2020', '2010' => '2010–2019', '2000' => '2000–2009'];
 $rangeOf = static fn(int $from): string => $from >= 2020 ? '2020' : ($from >= 2010 ? '2010' : '2000');
 ?>

@@ -12,19 +12,6 @@ $eckdaten = [
     ['gold', 'Vorträge', 'Vorträge und Workshops zu Kinder- und Jugendhilfe, Familien- und Sozialpolitik sowie Paar- und Geschlechterforschung'],
 ];
 
-// [Titel, Meta, URL] – YouTube-Links mit Startzeit wie im bisherigen Einbettungscode
-$videos = [
-    ['Reformpläne zum Unterhaltsrecht: „Rechtssystematisch hoch problematisch“', '08/2023 · phoenix', 'https://www.youtube.com/watch?v=xYONhjKnKkU&t=1s'],
-    ['Debatte: Was ist materialistischer Feminismus?', '05/2023 · IfS Institut für Sozialforschung Frankfurt am Main', 'https://www.youtube.com/watch?v=OfS2OH6KJjI&t=1s'],
-    ['Streitgespräch: Ökonomie. Subjektivierung. Geschlecht.', '04/2022 · FkW Forum kritischer Wissenschaften', 'https://www.youtube.com/watch?v=nvlMCDxAWWs&t=1s'],
-    ['Rabenmütter oder Super Moms? Teil 2', '05/2021 · Doku ZDFneo', 'https://www.youtube.com/watch?v=Bt0fevR0NT0&t=19s'],
-];
-$audios = [
-    ['Kinder haben im Kapitalismus', '11/2023 · mosaik-blog.at', 'https://mosaik-blog.at/kinder-haben-im-kapitalismus/'],
-    ['„Es ist eine einfache Rechnung“ – Elternschaft im Kapitalismus', '11/2023 · grossvater.hypotheses.org', 'https://grossvater.hypotheses.org/400'],
-    ['Burning Down the House. Elternschaft im Kapitalismus', '10/2023 · freie-radios.net', 'https://www.freie-radios.net/124752'],
-    ['Elternschaft im Kapitalismus – Die Bedeutung der Fürsorge für unsere Wirtschaft', '10/2019 · mixcloud.com', 'https://www.mixcloud.com/evibes/elternschaft-im-kapitalismus-lisa-yashodhara-haller/'],
-];
 $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 ?>
 <section class="v01-pagehead">
@@ -65,7 +52,6 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
                 <div><dt>Position</dt><dd>Professorin für Sozialpolitik, Ökonomie sozialer Einrichtungen und sozialer Dienste</dd></div>
                 <div><dt>Institution</dt><dd>Hochschule Neubrandenburg, Fachbereich Soziale Arbeit, Bildung und Erziehung</dd></div>
                 <div><dt>Seit</dt><dd>März 2025</dd></div>
-                <div><dt>E-Mail</dt><dd><a class="mailaddress" href="#" data-name="haller" data-domain="hs-nb" data-tld="de"><noscript>haller [at] hs-nb [dot] de</noscript></a></dd></div>
                 <div>
                     <dt>Profile</dt>
                     <dd class="v01-dl__links">
@@ -92,40 +78,6 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     </div>
 </section>
 
-<section class="v01-section v01-section--petrol v01-section--media">
-    <div class="v01-container v01-stack v01-stack--l">
-        <div class="v01-section__head">
-            <div class="v01-stack v01-stack--xs">
-                <p class="v01-eyebrow v01-eyebrow--light">Medien</p>
-                <h2 class="v01-h2">Zum Anschauen und Reinhören</h2>
-            </div>
-            <a class="v01-link v01-link--light" href="<?= v01_url('medien') ?>">Alle Medienbeiträge <?= v01_arrow() ?></a>
-        </div>
-        <div class="v01-media">
-            <?php foreach ([['Video', $videos, 'play'], ['Audio', $audios, 'audio']] as [$heading, $items, $icon]) : ?>
-            <div class="v01-media__col">
-                <h3 class="v01-media__heading"><?= $heading ?></h3>
-                <ul class="v01-media__list">
-                    <?php foreach ($items as $m) : ?>
-                    <li>
-                        <a class="v01-media__row" href="<?= $e($m[2]) ?>" target="_blank" rel="noopener noreferrer">
-                            <?php if ($icon === 'play') : ?>
-                            <svg class="v01-media__icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13 -8z"></path></svg>
-                            <?php else : ?>
-                            <svg class="v01-media__icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3z"></path><path d="M15 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3z"></path><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path></svg>
-                            <?php endif; ?>
-                            <span class="v01-media__body">
-                                <span class="v01-media__title"><?= $e($m[0]) ?><span class="v01-sr"> (öffnet in neuem Tab)</span></span>
-                                <span class="v01-media__meta"><?= $e($m[1]) ?></span>
-                            </span>
-                        </a>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
+<?php require dirname(__DIR__) . '/includes/media-teaser.php'; ?>
 
 <?php require dirname(__DIR__) . '/includes/footer.php'; ?>

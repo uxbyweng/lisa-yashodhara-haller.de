@@ -16,19 +16,18 @@ setcookie('csrf_token', $csrfToken, [
 ]);
 
 $metaTitle = 'Kontakt | Prof. Dr. Lisa Yashodhara Haller';
-$metaDesc  = 'Kontakt zu Prof. Dr. Lisa Yashodhara Haller: Anfragen für Vorträge, Workshops, Beratung, Presse sowie Studium und Lehre.';
+$metaDesc  = 'Kontakt zu Prof. Dr. Lisa Yashodhara Haller: Anfragen für Vorträge, Workshops, Beratung und Presse.';
 $ogImg     = 'og_kontakt.jpg';
 $navActive = 'kontakt';
 require dirname(__DIR__) . '/includes/header.php';
 
 $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 
-// Anliegen: Schlüssel => [Beschriftung, Hinweis]
+// Anliegen (optionales Auswahlfeld, Lisa 05.12.2026): Schlüssel => [Beschriftung, Hinweis]
 $topics = [
     'vortrag'   => ['Vortrag oder Workshop', 'Nennen Sie gern Anlass, Datum, Ort oder Format (online/vor Ort) und die ungefähre Zahl der Teilnehmenden.'],
     'beratung'  => ['Beratung', ''],
     'presse'    => ['Presseanfrage', 'Bitte nennen Sie Medium, Thema und Ihre Deadline.'],
-    'studium'   => ['Studium und Lehre', 'Für Sprechzeiten, Prüfungen und Abschlussarbeiten nutzen Sie bitte die Seite der Hochschule Neubrandenburg oder schreiben direkt an die E-Mail-Adresse unter „Kontaktdaten“.'],
     'sonstiges' => ['Sonstiges', ''],
 ];
 $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-erziehung/ppages/lisa-yashodhara-haller/';
@@ -54,20 +53,18 @@ $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-
         <div class="v01-formcard">
             <div id="v01-form-area">
                 <form class="v01-form" id="v01-contact-form" action="/contact/contact.php" method="post" novalidate>
-                    <fieldset class="v01-form__topics">
-                        <legend>Worum geht es?</legend>
-                        <div class="v01-topics">
-                            <?php $first = true; foreach ($topics as $key => $t) : ?>
-                            <span class="v01-topic">
-                                <input type="radio" name="topic" id="v01-topic-<?= $key ?>" value="<?= $key ?>" data-label="<?= $e($t[0]) ?>"<?= $first ? ' checked' : '' ?>>
-                                <label for="v01-topic-<?= $key ?>"><?= $e($t[0]) ?></label>
-                            </span>
-                            <?php $first = false; endforeach; ?>
-                        </div>
-                        <?php $first = true; foreach ($topics as $key => $t) : if ($t[1] === '') { $first = false; continue; } ?>
-                        <p class="v01-hint v01-hint--<?= $key ?>" data-topic="<?= $key ?>"<?= $first ? '' : ' hidden' ?>><?= $e($t[1]) ?></p>
-                        <?php $first = false; endforeach; ?>
-                    </fieldset>
+                    <div class="v01-field">
+                        <label for="v01-topic">Worum geht es? <span class="v01-opt">(optional)</span></label>
+                        <select class="v01-select" id="v01-topic" name="topic">
+                            <option value="">Bitte wählen</option>
+                            <?php foreach ($topics as $key => $t) : ?>
+                            <option value="<?= $key ?>"><?= $e($t[0]) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <?php foreach ($topics as $key => $t) : if ($t[1] === '') { continue; } ?>
+                        <p class="v01-hint v01-hint--<?= $key ?>" data-topic="<?= $key ?>" hidden><?= $e($t[1]) ?></p>
+                        <?php endforeach; ?>
+                    </div>
 
                     <div class="v01-form__row">
                         <div class="v01-field">
@@ -129,7 +126,7 @@ $sprechzeitenUrl = 'https://www.hs-nb.de/fachbereich-soziale-arbeit-bildung-und-
                 <p>Hochschule Neubrandenburg<br>Fachbereich Soziale Arbeit, Bildung und Erziehung</p>
                 <span class="v01-mailrow">
                     <svg class="v01-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"></path><path d="M3 7l9 6l9 -6"></path></svg>
-                    <a class="v01-link v01-link--big mailaddress" href="#" data-name="haller" data-domain="hs-nb" data-tld="de"><noscript>haller [at] hs-nb [dot] de</noscript></a>
+                    <a class="v01-link v01-link--big mailaddress" href="#" data-name="yashodhara" data-domain="gmx" data-tld="de"><noscript>yashodhara [at] gmx [dot] de</noscript></a>
                 </span>
             </div>
             <div class="v01-contactside__block v01-contactside__block--ruled">

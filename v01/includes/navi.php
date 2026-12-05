@@ -7,13 +7,14 @@
  * Suchfeld zwischen „Medien“ und „Kontakt“: normales GET-Formular auf /v01/search/ (ohne JavaScript nutzbar);
  * Desktop bis 1180 px nur Lupe (leere Suche öffnet die Suchseite), mobil volle Breite im Menü. $navSearch belegt das Feld vor.
  */
+// Reihenfolge laut Lisa (05.12.2026): „Projekte“ hinter „Medien“ (Forschung weniger prominent)
 $navItems = [
     'profil'        => ['About',          'petrol'],
-    'forschung'     => ['Projekte',       'red'],
     'publikationen' => ['Publikationen',  'red'],
     'lehre'         => ['Lehre',          'gold'],
     'vortraege'     => ['Vorträge',       'gold'],
     'medien'        => ['Medien',         'petrol'],
+    'forschung'     => ['Projekte',       'red'],
 ];
 $arrow = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg>';
 $logoSrc = '/images/v01/logo-lisa-haller.svg';
@@ -66,10 +67,6 @@ $logoSrc = '/images/v01/logo-lisa-haller.svg';
             <div class="v01-menu__foot">
                 <a class="v01-menu__cta" href="<?= v01_url('kontakt') ?>"<?= $navActive === 'kontakt' ? ' aria-current="page"' : '' ?>>Kontakt aufnehmen <?= $arrow ?></a>
                 <div class="v01-menu__row">
-                    <span class="v01-menu__mail">
-                        <svg class="v01-menu__mailicon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"></path><path d="M3 7l9 6l9 -6"></path></svg>
-                        <a class="mailaddress" href="#" data-name="haller" data-domain="hs-nb" data-tld="de"><noscript>haller [at] hs-nb [dot] de</noscript></a>
-                    </span>
                     <a class="v01-menu__sq" href="https://orcid.org/0000-0001-5094-207X" target="_blank" rel="noopener noreferrer" aria-label="ORCID (öffnet in neuem Tab)">
                         <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"></path><path d="M9 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M15 8l2 0"></path><path d="M15 12l2 0"></path><path d="M7 16l10 0"></path></svg>
                     </a>

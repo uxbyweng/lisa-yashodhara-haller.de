@@ -14,7 +14,7 @@
     var submit = document.getElementById("v01-submit");
     var submitLabel = submit.firstChild.textContent;
     var hints = [].slice.call(form.querySelectorAll(".v01-hint"));
-    var topics = [].slice.call(form.querySelectorAll('input[name="topic"]'));
+    var topic = form.elements.topic;
 
     var MESSAGES = {
         name: "Bitte geben Sie Ihren Namen an.",
@@ -23,12 +23,17 @@
         privacy: "Bitte bestätigen Sie die Datenschutzerklärung."
     };
 
-    // Hinweis zum gewählten Anliegen
+    // Hinweis zum gewählten Anliegen (Auswahlfeld, optional)
+    hints.forEach(function (h) { h.id = "v01-hint-" + h.dataset.topic; });
     function showHint() {
-        var current = topics.filter(function (t) { return t.checked; })[0];
-        hints.forEach(function (h) { h.hidden = !current || h.dataset.topic !== current.value; });
+        var shown = null;
+        hints.forEach(function (h) {
+            h.hidden = h.dataset.topic !== topic.value;
+            if (!h.hidden) { shown = h; }
+        });
+        if (shown) { topic.setAttribute("aria-describedby", shown.id); } else { topic.removeAttribute("aria-describedby"); }
     }
-    topics.forEach(function (t) { t.addEventListener("change", showHint); });
+    topic.addEventListener("change", showHint);
     showHint();
 
     function setError(id, text) {
@@ -72,9 +77,9 @@
         if (!validate()) { return; }
 
         // Nachricht um Anliegen und Organisation ergänzen
-        var topic = topics.filter(function (t) { return t.checked; })[0];
+        var topicLabel = topic.value ? topic.options[topic.selectedIndex].text : "";
         var org = form.elements.organisation.value.trim().replace(/[\r\n]+/g, " ");
-        var prefix = (topic ? "Anliegen: " + topic.dataset.label + "\n" : "") + (org ? "Organisation: " + org + "\n" : "");
+        var prefix = (topicLabel ? "Anliegen: " + topicLabel + "\n" : "") + (org ? "Organisation: " + org + "\n" : "");
         var data = new FormData(form);
         data.delete("topic");
         data.delete("organisation");
